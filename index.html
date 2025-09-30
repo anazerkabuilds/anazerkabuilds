@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>anazerkaBuilds - Лучшие сборки Windows</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --md-sys-color-primary: #BB86FC;
+            --md-sys-color-primary-variant: #3700B3;
+            --md-sys-color-secondary: #03DAC6;
+            --md-sys-color-background: #121212;
+            --md-sys-color-surface: #1E1E1E;
+            --md-sys-color-surface-variant: #2D2D2D;
+            --md-sys-color-on-background: #FFFFFF;
+            --md-sys-color-on-surface: #FFFFFF;
+            --md-sys-color-on-primary: #000000;
+            --md-sys-color-on-secondary: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--md-sys-color-background);
+            color: var(--md-sys-color-on-background);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header styles */
+        header {
+            background-color: var(--md-sys-color-surface);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--md-sys-color-on-primary);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--md-sys-color-primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--md-sys-color-on-surface);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--md-sys-color-primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--md-sys-color-primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, var(--md-sys-color-surface-variant), var(--md-sys-color-background));
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(187, 134, 252, 0.1) 0%, transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--md-sys-color-primary), var(--md-sys-color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            padding: 12px 30px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 4px 14px rgba(187, 134, 252, 0.4);
+        }
+
+        .cta-button:hover {
+            background-color: var(--md-sys-color-primary-variant);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(187, 134, 252, 0.6);
+        }
+
+        /* Features section */
+        .features {
+            padding: 100px 0;
+            background-color: var(--md-sys-color-surface);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+            color: var(--md-sys-color-primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--md-sys-color-surface-variant);
+            border-radius: 12px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon i {
+            font-size: 1.5rem;
+            color: var(--md-sys-color-on-primary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--md-sys-color-primary);
+        }
+
+        /* Builds section */
+        .builds {
+            padding: 100px 0;
+            background-color: var(--md-sys-color-background);
+        }
+
+        .builds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .build-card {
+            background-color: var(--md-sys-color-surface);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .build-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .build-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .build-content {
+            padding: 20px;
+        }
+
+        .build-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--md-sys-color-primary);
+        }
+
+        .build-tag {
+            display: inline-block;
+            background-color: var(--md-sys-color-secondary);
+            color: var(--md-sys-color-on-secondary);
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* Testimonials section */
+        .testimonials {
+            padding: 100px 0;
+            background-color: var(--md-sys-color-surface);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--md-sys-color-surface-variant);
+            border-radius: 12px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--md-sys-color-primary);
+            opacity: 0.3;
+        }
+
+        .testimonial-content {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--md-sys-color-primary), var(--md-sys-color-secondary));
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            color: var(--md-sys-color-primary);
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* FAQ section */
+        .faq {
+            padding: 100px 0;
+            background-color: var(--md-sys-color-background);
+        }
+
+        .faq-item {
+            background-color: var(--md-sys-color-surface);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .faq-question:hover {
+            background-color: var(--md-sys-color-surface-variant);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--md-sys-color-surface);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--md-sys-color-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--md-sys-color-primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">AB</div>
+                    <div class="logo-text">anazerkaBuilds</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#features">Преимущества</a></li>
+                        <li><a href="#builds">Сборки</a></li>
+                        <li><a href="#testimonials">Отзывы</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Лучшие сборки Windows от anazerka</h1>
+            <p>Оптимизированные, быстрые и стабильные сборки Windows, которые изменят ваше представление о производительности операционной системы.</p>
+            <a href="#builds" class="cta-button">Выбрать сборку</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Почему наши сборки крутые</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i>⚡</i>
+                    </div>
+                    <h3>Максимальная производительность</h3>
+                    <p>Все ненужные службы и компоненты удалены, что обеспечивает максимальную скорость работы системы даже на слабом железе.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i>🔒</i>
+                    </div>
+                    <h3>Безопасность и конфиденциальность</h3>
+                    <p>Все сборки проверены на отсутствие вредоносного кода и шпионских модулей. Телеметрия и слежка полностью отключены.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i>🛠️</i>
+                    </div>
+                    <h3>Оптимизация под игры</h3>
+                    <p>Специальные настройки для игр: отключены ненужные службы, оптимизированы сетевые параметры, настроены драйверы.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i>🎨</i>
+                    </div>
+                    <h3>Эстетичный интерфейс</h3>
+                    <p>Приятный и современный внешний вид с кастомными темами и иконками, которые не нагружают систему.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i>🔄</i>
+                    </div>
+                    <h3>Регулярные обновления</h3>
+                    <p>Постоянные обновления сборок с исправлением ошибок, добавлением новых функций и улучшением стабильности.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i>💬</i>
+                    </div>
+                    <h3>Поддержка сообщества</h3>
+                    <p>Активное сообщество пользователей, где можно получить помощь, задать вопросы и предложить улучшения.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Builds Section -->
+    <section class="builds" id="builds">
+        <div class="container">
+            <h2 class="section-title">Популярные сборки</h2>
+            <div class="builds-grid">
+                <div class="build-card">
+                    <div class="build-image">
+                        <h3>Windows 11 Pro</h3>
+                    </div>
+                    <div class="build-content">
+                        <h3>Windows 11 Pro</h3>
+                        <span class="build-tag">Ultra Lite</span>
+                        <p>Сверхлегкая версия Windows 11 Pro с максимальной оптимизацией для игр и рабочих задач.</p>
+                    </div>
+                </div>
+                <div class="build-card">
+                    <div class="build-image">
+                        <h3>Windows 10 LTSC</h3>
+                    </div>
+                    <div class="build-content">
+                        <h3>Windows 10 LTSC</h3>
+                        <span class="build-tag">Для слабых ПК</span>
+                        <p>Стабильная и легкая сборка на базе Windows 10 LTSC с минимальным потреблением ресурсов.</p>
+                    </div>
+                </div>
+                <div class="build-card">
+                    <div class="build-image">
+                        <h3>Windows 11 Gaming</h3>
+                    </div>
+                    <div class="build-content">
+                        <h3>Windows 11 Gaming</h3>
+                        <span class="build-tag">Игровая</span>
+                        <p>Специально оптимизированная сборка для геймеров с максимальным FPS и минимальными задержками.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Отзывы пользователей</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>После установки сборки от anazerka мой старый компьютер ожил! Windows стала работать в разы быстрее, игры перестали лагать. Очень доволен!</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>Алексей</h4>
+                            <p>Геймер</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>Использую сборки anazerka уже больше года. Никаких проблем со стабильностью, все работает как часы. Особенно нравится отключенная телеметрия.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>Мария</h4>
+                            <p>Дизайнер</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>Лучшая оптимизация Windows, которую я видел. На моем слабом ноутбуке система летает, батарея держит дольше. Рекомендую всем!</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>Дмитрий</h4>
+                            <p>Студент</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">Часто задаваемые вопросы</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Безопасны ли сборки anazerka?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, все сборки тщательно проверяются на отсутствие вредоносного кода. Мы заботимся о безопасности наших пользователей и предоставляем только чистые образы систем.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Сборки работают на слабых компьютерах?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, специально для слабых компьютеров мы создали Lite-версии сборок, которые потребляют минимум ресурсов и работают даже на старом железе.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Как часто выходят обновления?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Мы регулярно выпускаем обновления для наших сборок - обычно раз в 1-2 месяца. Все обновления включают исправления ошибок и улучшения производительности.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Можно ли активировать Windows?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Мы не предоставляем активаторы, но в наших сборках отключены все ограничения неактивированной Windows. Система полностью функциональна даже без активации.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>anazerkaBuilds</h3>
+                    <p>Лучшие оптимизированные сборки Windows для любых задач.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Навигация</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features">Преимущества</a></li>
+                        <li><a href="#builds">Сборки</a></li>
+                        <li><a href="#testimonials">Отзывы</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Сообщество</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Telegram-канал</a></li>
+                        <li><a href="#">Группа VK</a></li>
+                        <li><a href="#">Discord-сервер</a></li>
+                        <li><a href="#">Форум</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Поддержка</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Помощь с установкой</a></li>
+                        <li><a href="#">Сообщить об ошибке</a></li>
+                        <li><a href="#">Предложить улучшение</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 anazerkaBuilds. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ accordion functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentNode;
+                item.classList.toggle('active');
+                
+                // Change the plus/minus icon
+                const icon = question.querySelector('span:last-child');
+                icon.textContent = item.classList.contains('active') ? '−' : '+';
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
